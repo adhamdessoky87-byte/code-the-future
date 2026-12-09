@@ -72,16 +72,33 @@ body[data-theme="sunset"]{--paper:#f7eee8;--paper2:#eedfd5;--ink:#2d1d19;--muted
 @media(max-width:600px){.motion-head{flex-direction:column}.motion-badge{align-self:flex-start}.motion-screen{min-height:155px;padding:15px 7px;gap:5px}.motion-node{min-height:95px;padding:8px 3px}.motion-node b{font-size:9px}.motion-node small{font-size:8px}.motion-node>span{font-size:21px}.motion-controls span{margin-left:0}.motion-lab{box-shadow:4px 4px 0 var(--ink)}}
 @media(prefers-reduced-motion:reduce){.motion-lab *{animation:none!important;transition:none!important}}
 
+
+.welcome-cover{min-height:calc(100svh - 72px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(28px,6vw,90px);padding:clamp(42px,8vw,105px) clamp(20px,7vw,100px);background:var(--navy);color:var(--white);position:relative;overflow:hidden}
+.welcome-cover:after{content:"";position:absolute;width:48vw;height:48vw;max-width:650px;max-height:650px;border:1px solid #ffffff22;border-radius:50%;right:-10%;top:4%;box-shadow:0 0 0 36px #ffffff08,0 0 0 72px #ffffff05;pointer-events:none}
+.welcome-copy,.welcome-graphic{position:relative;z-index:1}.welcome-eyebrow{font-size:10px;letter-spacing:.22em;font-weight:900;color:var(--acid);text-transform:uppercase}.welcome-cover h1{font-size:clamp(52px,9vw,120px);line-height:.86;letter-spacing:-.085em;margin:22px 0}.welcome-cover h1 em{font-family:var(--serif);font-weight:400;color:var(--acid)}.welcome-description{font:clamp(16px,1.5vw,20px)/1.7 var(--serif);color:#e0e5d9;max-width:640px}.welcome-school{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#b6c2b2;margin:22px 0}.welcome-team{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 30px}.welcome-team span{border:1px solid #ffffff45;padding:8px 11px;font-size:10px;letter-spacing:.04em}.welcome-actions{display:flex;gap:12px;flex-wrap:wrap}.welcome-actions a{padding:14px 18px;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--acid);background:var(--acid);color:var(--ink);box-shadow:4px 4px 0 var(--orange)}.welcome-actions a.secondary{background:transparent;color:var(--white);border-color:#ffffff66;box-shadow:none}.welcome-graphic{min-height:360px;display:grid;place-items:center}.welcome-orbit{width:min(78%,370px);aspect-ratio:1;border:1px solid #c6f36a88;border-radius:50%;display:grid;place-items:center;position:relative;animation:orbitSpin 32s linear infinite}.welcome-orbit:before,.welcome-orbit:after{content:"";position:absolute;border:1px dashed #ffffff55;border-radius:50%;inset:12%}.welcome-orbit:after{inset:25%;border-style:solid;border-color:#f0784b99}.welcome-core{width:42%;aspect-ratio:1;background:var(--acid);color:var(--ink);display:grid;place-items:center;font-size:clamp(22px,4vw,40px);font-weight:1000;letter-spacing:-.08em;transform:rotate(-8deg);box-shadow:10px 10px 0 var(--orange);animation:iconBounce 4s ease-in-out infinite}.orbit-tag{position:absolute;background:var(--navy);border:1px solid #ffffff66;padding:9px 11px;font-size:9px;font-weight:900;letter-spacing:.12em;animation:floatBadge 5s ease-in-out infinite}.orbit-tag.t1{top:12%;left:-10%}.orbit-tag.t2{right:-15%;top:43%;animation-delay:1s}.orbit-tag.t3{bottom:8%;left:8%;animation-delay:2s}
+@media(max-width:800px){.welcome-cover{grid-template-columns:1fr;min-height:auto}.welcome-graphic{min-height:270px}.welcome-orbit{width:min(68%,300px)}.welcome-cover:after{width:90vw;height:90vw;right:-35%;top:32%}}
+
 </style>
 </head>
 <body>
 <header class="topbar">
 <a class="brand" href="#home"><span class="brand-mark">↗</span> CODE THE FUTURE</a>
-<nav class="toplinks" aria-label="Main navigation"><a href="#research">Research</a><a href="#team">The Team</a><a href="#conclusion">Conclusion</a></nav>
+<nav class="toplinks" aria-label="Main navigation"><a href="research.html">Research</a><a href="research.html#team">The Team</a><a href="research.html#conclusion">Conclusion</a></nav>
 <div class="theme-control"><button class="theme-button" id="themeButton" aria-expanded="false" aria-controls="themePanel">◐ COLORS</button><div class="theme-panel" id="themePanel" role="group" aria-label="Choose website color theme"><strong>Choose a palette</strong><button class="theme-choice" data-theme-choice="default" aria-pressed="true"><span class="swatch" style="--swatch:#c6f36a"></span>Original lime</button><button class="theme-choice" data-theme-choice="ocean" aria-pressed="false"><span class="swatch" style="--swatch:#70d7e8"></span>Ocean blue</button><button class="theme-choice" data-theme-choice="violet" aria-pressed="false"><span class="swatch" style="--swatch:#c5a6ff"></span>Electric violet</button><button class="theme-choice" data-theme-choice="sunset" aria-pressed="false"><span class="swatch" style="--swatch:#ffc36b"></span>Warm sunset</button></div></div>
 <button class="menu-toggle" id="menuToggle" aria-label="Jump to research">☰</button>
 </header>
 <main id="home">
+<section class="welcome-cover" id="welcome">
+<div class="welcome-copy">
+<div class="welcome-eyebrow">A student research project · 2026</div>
+<h1>CODE<br>THE <em>FUTURE.</em></h1>
+<p class="welcome-description">Five students. One connected investigation. Explore the systems behind modern websites — from the first browser request to secure data storage.</p>
+<p class="welcome-school">El Mokattam Futures Language School · Research Team</p>
+<div class="welcome-team"><span>Adham Ahmed</span><span>Mohamed Ahmed</span><span>Mohamed Sherif</span><span>Yassin Fikry</span><span>Ahmed Helmy</span></div>
+<div class="welcome-actions"><a href="#research">Explore the research ↘</a><a class="secondary" href="research.html">Meet the team & sources ↗</a></div>
+</div>
+<div class="welcome-graphic" aria-label="Animated connected research project graphic"><div class="welcome-orbit"><div class="welcome-core">CTF</div><span class="orbit-tag t1">01 / ARCHITECTURE</span><span class="orbit-tag t2">02 / COMMUNICATION</span><span class="orbit-tag t3">03 / SECURITY</span></div></div>
+</section>
 <section class="hero">
 <div>
 <div class="kicker">Student research journal / Web technology</div>
