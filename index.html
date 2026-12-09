@@ -142,6 +142,22 @@ body.reading-mode .project{scroll-margin-top:110px}
 <a class="chapter-link" href="#chapter-5"><span>05</span><span>Database security</span></a>
 </nav>
 <div class="progress-wrap"><div class="progress-text"><span>Reading progress</span><span id="progressLabel">0%</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+<aside id="autoScrollWidget" aria-label="AUTO SCROLL"><div class="as-head"><span>AUTO SCROLL</span><span class="as-state" id="asState" aria-live="polite">Ready</span></div>
+ <div class="as-actions"><button type="button" id="asToggle" aria-pressed="false">▶ Start</button></div>
+ <div class="as-speed"><label for="asSpeed">Speed</label><strong><span id="asSpeedValue">45</span> px/sec</strong></div>
+ <input id="asSpeed" type="range" min="15" max="180" step="5" value="45" aria-label="Speed">
+ 
+ <button type="button" class="reader-mode-toggle" id="readerToggle" aria-expanded="false">Aa  Reading mode</button>
+ <div class="reader-controls" id="readerControls" hidden>
+  <div class="reader-control-row"><span>Text size</span><div class="reader-buttons"><button type="button" id="readerSmaller" aria-label="A−">A−</button><strong id="readerFontValue">100%</strong><button type="button" id="readerLarger" aria-label="A+">A+</button></div></div>
+  <div class="reader-control-row"><label for="readerLineHeight">Line spacing</label><strong id="readerLineValue">1.8×</strong></div>
+  <input id="readerLineHeight" type="range" min="1.4" max="2.4" step="0.1" value="1.8" aria-label="Line spacing">
+  <button type="button" id="readerReset" class="reader-reset">Reset</button>
+ </div>
+<div class="as-hint">Adjust the reading pace or pause whenever you like.</div>
+<div class="as-hint">Double-click the tab to show or hide controls</div>
+</aside>
+
 </aside>
 <div class="main-content">
 <div class="section-intro"><div><div class="kicker" style="color:#667c4d">The research / 2026</div><h2>How the web<br>works beneath.</h2></div><p>Five individual perspectives, arranged as one connected explanation. Choose a chapter from the index or continue in sequence.</p></div>
@@ -346,24 +362,7 @@ addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)&&![
 #autoScrollWidget.as-collapsed #asCompactTab{display:block}
 @media(max-width:600px){#autoScrollWidget.as-collapsed{transform:translateY(calc(100% + 30px));opacity:.96}#asCompactTab{top:auto;bottom:0;right:0;transform:translateY(100%);writing-mode:horizontal-tb;width:auto;min-width:108px;min-height:34px}}
 @media(prefers-reduced-motion:reduce){#autoScrollWidget{transition:none}}
-</style><aside id="autoScrollWidget" aria-label="AUTO SCROLL">
- <button type="button" id="asCompactTab" aria-label="Show controls" title="Double-click the tab to show or hide controls" hidden>Show controls</button>
-
- <div class="as-head"><span>AUTO SCROLL</span><span class="as-state" id="asState" aria-live="polite">Ready</span></div>
- <div class="as-actions"><button type="button" id="asToggle" aria-pressed="false">▶ Start</button></div>
- <div class="as-speed"><label for="asSpeed">Speed</label><strong><span id="asSpeedValue">45</span> px/sec</strong></div>
- <input id="asSpeed" type="range" min="15" max="180" step="5" value="45" aria-label="Speed">
- 
- <button type="button" class="reader-mode-toggle" id="readerToggle" aria-expanded="false">Aa  Reading mode</button>
- <div class="reader-controls" id="readerControls" hidden>
-  <div class="reader-control-row"><span>Text size</span><div class="reader-buttons"><button type="button" id="readerSmaller" aria-label="A−">A−</button><strong id="readerFontValue">100%</strong><button type="button" id="readerLarger" aria-label="A+">A+</button></div></div>
-  <div class="reader-control-row"><label for="readerLineHeight">Line spacing</label><strong id="readerLineValue">1.8×</strong></div>
-  <input id="readerLineHeight" type="range" min="1.4" max="2.4" step="0.1" value="1.8" aria-label="Line spacing">
-  <button type="button" id="readerReset" class="reader-reset">Reset</button>
- </div>
-<div class="as-hint">Adjust the reading pace or pause whenever you like.</div>
-<div class="as-hint">Double-click the tab to show or hide controls</div>
-</aside>
+</style>
 <script>
 (()=> {
  const panel=document.getElementById('autoScrollWidget');
@@ -436,15 +435,19 @@ addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)&&![
  #autoScrollWidget #asCompactTab{top:0!important;right:0!important;left:auto!important;bottom:auto!important;transform:translateX(100%)!important}
 }
 </style>
-<style id="sidebar-autoscroll-sync">
-#autoScrollWidget{transition:transform .28s ease,opacity .28s ease!important}
-#autoScrollWidget.sidebar-hidden{transform:translateX(calc(-100% - 40px))!important;opacity:0!important;pointer-events:none!important}
-@media(max-width:600px){#autoScrollWidget.sidebar-hidden{transform:translateY(calc(100% + 40px))!important}}
+
+<style id="autoscroll-sidebar-layout">
+#autoScrollWidget{position:relative!important;inset:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;width:100%!important;max-width:290px!important;margin:28px 0 0!important;z-index:1!important}
+#autoScrollWidget.as-collapsed{transform:translateX(calc(-100% - 24px))!important;opacity:0!important;pointer-events:none!important}
+#autoScrollWidget #asCompactTab{display:none!important}
+.layout.sidebar-collapsed{grid-template-columns:48px minmax(0,1fr)!important;gap:clamp(14px,2vw,28px)!important}
+.layout.sidebar-collapsed .sidebar .side-label,
+.layout.sidebar-collapsed .sidebar .chapter-nav,
+.layout.sidebar-collapsed .sidebar .progress-wrap,
+.layout.sidebar-collapsed .sidebar #autoScrollWidget{display:none!important}
+@media(max-width:700px){
+ .layout.sidebar-collapsed{grid-template-columns:42px minmax(0,1fr)!important;gap:12px!important}
+ #autoScrollWidget{max-width:100%!important;margin-top:20px!important}
+}
 </style>
-<script id="sidebar-autoscroll-sync">
-(()=>{const layout=document.querySelector('.layout');const panel=document.getElementById('autoScrollWidget');const sidebarToggle=document.getElementById('sidebarToggle');if(!layout||!panel||!sidebarToggle)return;
- const sync=()=>panel.classList.toggle('sidebar-hidden',layout.classList.contains('sidebar-collapsed'));
- sidebarToggle.addEventListener('click',()=>requestAnimationFrame(sync));sync();
-})();
-</script>
 </body></html>
