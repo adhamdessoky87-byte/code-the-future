@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2efe7">
+<meta name="description" content="Meet the Code the Future research team, read the conclusion, and explore the references used in the web systems project.">
+<title>Research, Team & Sources — Code the Future</title>
+<style>
+:root{--paper:#f2efe7;--paper2:#e8e4d9;--ink:#171a18;--muted:#686e67;--line:#c9c8bc;--acid:#c6f36a;--orange:#f0784b;--white:#fffdf7;--navy:#19231f;--serif:Georgia,'Times New Roman',serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}a{color:inherit}
+.topbar{height:72px;position:sticky;top:0;z-index:20;background:rgba(242,239,231,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,76px)}
+.brand{text-decoration:none;font-size:13px;font-weight:900;letter-spacing:.13em}.brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:10px;background:var(--acid);border:1px solid var(--ink);transform:rotate(-7deg)}
+.nav{display:flex;gap:22px;align-items:center}.nav a{text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.nav a:hover{color:var(--ink)}
+main{max-width:1240px;margin:auto;padding:clamp(35px,7vw,90px) clamp(20px,5vw,70px)}
+.eyebrow{font-size:10px;letter-spacing:.2em;font-weight:900;color:#667c4d;text-transform:uppercase}
+h1{font-size:clamp(48px,8vw,100px);letter-spacing:-.08em;line-height:.9;margin:18px 0 22px}h1 em{font-family:var(--serif);font-weight:400;color:#627d42}
+.lead{font:clamp(18px,2vw,23px)/1.65 var(--serif);max-width:850px;color:#454c44}
+.hero-band{background:var(--navy);color:var(--white);padding:clamp(25px,5vw,55px);margin:40px 0 70px;position:relative;overflow:hidden}.hero-band:after{content:"CTF";position:absolute;right:-10px;bottom:-75px;font-size:clamp(140px,25vw,300px);font-weight:1000;letter-spacing:-.12em;color:#ffffff0b}.hero-band p{position:relative;z-index:1;max-width:760px;font:17px/1.8 var(--serif);color:#e4e8de}
+.section{margin:70px 0;scroll-margin-top:100px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;border-bottom:1px solid var(--ink);padding-bottom:16px;margin-bottom:24px}.section h2{font-size:clamp(30px,5vw,52px);letter-spacing:-.06em;margin:8px 0}.section-head p{font-size:10px;letter-spacing:.12em;font-weight:900;color:var(--muted)}
+.team-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.person{border:1px solid var(--ink);background:var(--white);padding:20px;min-height:175px;position:relative;transition:transform .2s,box-shadow .2s}.person:hover{transform:translateY(-5px);box-shadow:5px 5px 0 var(--acid)}.person .number{font-size:10px;color:var(--muted);letter-spacing:.12em}.person h3{font-size:18px;line-height:1.1;letter-spacing:-.04em;margin:28px 0 8px}.person p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}.topic-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.topic{padding:22px;border:1px solid var(--line);background:var(--paper2)}.topic b{display:block;font-size:13px;margin-bottom:8px}.topic p{font:15px/1.65 var(--serif);color:#555b53;margin:0}
+.conclusion{background:var(--acid);border:1px solid var(--ink);padding:clamp(25px,5vw,50px);box-shadow:8px 8px 0 var(--ink)}.conclusion p{font:clamp(17px,2vw,21px)/1.8 var(--serif);max-width:1000px}
+.sources{display:grid;gap:12px}.source{display:grid;grid-template-columns:50px 1fr auto;align-items:center;gap:16px;padding:18px 20px;background:var(--white);border:1px solid var(--line);text-decoration:none;transition:transform .2s,border-color .2s}.source:hover{transform:translateX(5px);border-color:var(--ink)}.source .num{font-size:11px;font-weight:900;color:#71874c}.source strong{display:block;font-size:14px}.source small{display:block;font-size:11px;color:var(--muted);line-height:1.5;margin-top:4px}.source .arrow{font-size:20px}
+.note{font-size:12px;line-height:1.7;color:var(--muted);margin-top:18px}.back{display:inline-block;margin-top:30px;padding:14px 18px;background:var(--navy);color:var(--white);text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.1em}
+footer{padding:28px clamp(20px,5vw,70px);background:var(--navy);color:#dfe5d9;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:10px;letter-spacing:.1em}
+@media(max-width:900px){.team-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.topbar{height:auto;min-height:65px;gap:12px}.nav{gap:10px}.nav a{font-size:9px}.team-grid,.topic-list{grid-template-columns:1fr}.source{grid-template-columns:32px 1fr auto;padding:14px}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">↗</span>CODE THE FUTURE</a><nav class="nav"><a href="#team">The Team</a><a href="#conclusion">Conclusion</a><a href="#sources">Sources</a></nav></header>
+<main>
+<div class="eyebrow">Project information / Research archive</div>
+<h1>Beyond the<br><em>interface.</em></h1>
+<p class="lead">This page introduces the students behind the project, brings the five research themes together, and makes the reference material transparent so readers can explore the technical foundations themselves.</p>
+<div class="hero-band"><div class="eyebrow" style="color:var(--acid)">El Mokattam Futures Language School · 2026</div><p>Code the Future investigates how modern web applications are structured, how browsers and servers exchange information, and how secure design protects data as it moves through a system. The chapters combine explanatory writing with small interactive demonstrations.</p></div>
+<section class="section" id="team"><div class="section-head"><div><div class="eyebrow">01 / The people</div><h2>Meet the team.</h2></div><p>FIVE STUDENTS · ONE PROJECT</p></div>
+<div class="team-grid">
+<article class="person"><span class="number">01 / TEAM MEMBER</span><h3>Adham Ahmed</h3><p>Research chapter: Three-Tier Web Architecture</p></article>
+<article class="person"><span class="number">02 / TEAM MEMBER</span><h3>Mohamed Ahmed</h3><p>Research chapter: Client-Server Communication</p></article>
+<article class="person"><span class="number">03 / TEAM MEMBER</span><h3>Mohamed Sherif</h3><p>Research chapter: HTTPS & API Security</p></article>
+<article class="person"><span class="number">04 / TEAM MEMBER</span><h3>Yassin Fikry</h3><p>Research chapter: HTTP vs HTTPS</p></article>
+<article class="person"><span class="number">05 / TEAM MEMBER</span><h3>Ahmed Helmy</h3><p>Research chapter: Database Security</p></article>
+</div></section>
+<section class="section"><div class="section-head"><div><div class="eyebrow">02 / The investigation</div><h2>What we explored.</h2></div><p>FIVE CONNECTED THEMES</p></div>
+<div class="topic-list">
+<article class="topic"><b>01 — Three-tier architecture</b><p>How presentation, application, and data responsibilities can be separated into layers that work together.</p></article>
+<article class="topic"><b>02 — Client-server communication</b><p>How a browser sends requests, how a server processes them, and how responses carry resources back.</p></article>
+<article class="topic"><b>03 — HTTPS and API security</b><p>How TLS helps provide confidentiality, integrity, and authentication for data exchanged over a network.</p></article>
+<article class="topic"><b>04 — HTTP versus HTTPS</b><p>Why HTTP alone does not encrypt traffic and what HTTPS adds through a TLS-protected connection.</p></article>
+<article class="topic"><b>05 — Database security</b><p>Why applications validate inputs, use parameterized queries, and limit database permissions.</p></article>
+</div></section>
+<section class="section" id="conclusion"><div class="section-head"><div><div class="eyebrow">03 / Final thoughts</div><h2>Conclusion.</h2></div><p>THE BIG PICTURE</p></div>
+<div class="conclusion"><p>Modern websites are not simply pages displayed in a browser. They are connected systems in which the interface collects user actions, application services apply rules, and databases store and retrieve information. Communication protocols define how requests and responses move between clients and servers, while HTTPS and TLS help protect information during transmission. Security must continue into the data layer through careful input handling, parameterized queries, and appropriate access permissions. The central lesson of this research is that reliable web experiences depend on the cooperation of clear architecture, effective communication, and security at every layer.</p><p>By studying these topics together, we can understand not only what happens when a website loads, but also why its underlying design choices matter for performance, maintainability, privacy, and trust.</p></div>
+</section>
+<section class="section" id="sources"><div class="section-head"><div><div class="eyebrow">04 / Further reading</div><h2>Research sources.</h2></div><p>PRIMARY TECHNICAL REFERENCES</p></div>
+<div class="sources">
+<a class="source" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" target="_blank" rel="noopener"><span class="num">01</span><span><strong>MDN Web Docs — Overview of HTTP</strong><small>Client-server model, requests and responses, and the role of HTTP in web communication.</small></span><span class="arrow">↗</span></a>
+<a class="source" href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security" target="_blank" rel="noopener"><span class="num">02</span><span><strong>MDN Web Docs — Transport Layer Security (TLS)</strong><small>Encryption, integrity, authentication, and the TLS handshake used by HTTPS.</small></span><span class="arrow">↗</span></a>
+<a class="source" href="https://developer.mozilla.org/en-US/docs/Web/HTTP" target="_blank" rel="noopener"><span class="num">03</span><span><strong>MDN Web Docs — HTTP</strong><small>HTTP concepts, methods, messages, and the evolution of the protocol.</small></span><span class="arrow">↗</span></a>
+<a class="source" href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener"><span class="num">04</span><span><strong>OWASP — SQL Injection Prevention Cheat Sheet</strong><small>Parameterized queries and secure handling of untrusted input in database operations.</small></span><span class="arrow">↗</span></a>
+<a class="source" href="https://devguide.owasp.org/en/04-design/02-web-app-checklist/03-secure-database-access/" target="_blank" rel="noopener"><span class="num">05</span><span><strong>OWASP Developer Guide — Secure Database Access</strong><small>Practical guidance on secure queries, validation, and database connection handling.</small></span><span class="arrow">↗</span></a>
+<a class="source" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Website_security" target="_blank" rel="noopener"><span class="num">06</span><span><strong>MDN — Website Security</strong><small>Foundational security practices for web applications and safe database interaction.</small></span><span class="arrow">↗</span></a>
+</div>
+<p class="note">These references are provided as further reading for the technical concepts discussed in the project. The chapter explanations and interactive demonstrations are student-created educational summaries, not copied source text.</p>
+<a class="back" href="index.html#research">← BACK TO THE RESEARCH CHAPTERS</a>
+</section>
+</main>
+<footer><span>CODE THE FUTURE / STUDENT RESEARCH PROJECT</span><span>EL MOKATTAM FUTURES LANGUAGE SCHOOL · 2026</span></footer>
+</body></html>
