@@ -127,7 +127,18 @@ body.reading-mode .project{scroll-margin-top:110px}
 #autoScrollWidget .as-hint{font-size:9px;color:#d4ddd3;margin-top:5px;opacity:.85}
 @media(max-width:600px){#autoScrollWidget{top:auto;bottom:14px;right:12px;width:210px;padding:10px 11px}body{scroll-padding-bottom:80px}}
 </style>
-<aside id="autoScrollWidget" aria-label="التمرير التلقائي">
+<style>
+#autoScrollWidget{transition:transform .22s ease,opacity .22s ease}
+#autoScrollWidget.as-collapsed{transform:translateX(calc(100% + 30px));opacity:.96;pointer-events:none}
+#autoScrollWidget.as-collapsed #asCompactTab{pointer-events:auto}
+#asCompactTab{position:absolute;top:0;left:0;transform:translateX(-100%);width:38px;min-height:82px;padding:9px 6px;background:var(--navy,#19231f);color:var(--acid,#c6f36a);border:1px solid #ffffff55;box-shadow:3px 3px 0 var(--acid,#c6f36a);font:800 11px/1.2 Arial,sans-serif;writing-mode:vertical-rl;cursor:pointer;pointer-events:auto}
+#asCompactTab[hidden]{display:none}
+#autoScrollWidget.as-collapsed #asCompactTab{display:block}
+@media(max-width:600px){#autoScrollWidget.as-collapsed{transform:translateY(calc(100% + 30px));opacity:.96}#asCompactTab{top:auto;bottom:0;left:0;transform:translateY(100%);writing-mode:horizontal-tb;width:auto;min-width:108px;min-height:34px}}
+@media(prefers-reduced-motion:reduce){#autoScrollWidget{transition:none}}
+</style><aside id="autoScrollWidget" aria-label="التمرير التلقائي">
+ <button type="button" id="asCompactTab" aria-label="إظهار الأدوات" title="اضغط مرتين على اللسان لإظهار الأدوات أو إخفائها" hidden>إظهار الأدوات</button>
+
  <div class="as-head"><span>التمرير التلقائي</span><span class="as-state" id="asState" aria-live="polite">جاهز</span></div>
  <div class="as-actions"><button type="button" id="asToggle" aria-pressed="false">▶ تشغيل</button></div>
  <div class="as-speed"><label for="asSpeed">السرعة</label><strong><span id="asSpeedValue">45</span> بكسل/ث</strong></div>
@@ -141,6 +152,7 @@ body.reading-mode .project{scroll-margin-top:110px}
   <button type="button" id="readerReset" class="reader-reset">إعادة ضبط</button>
  </div>
 <div class="as-hint">يمكنك تغيير السرعة أو الإيقاف في أي وقت.</div>
+<div class="as-hint">اضغط مرتين على اللسان لإظهار الأدوات أو إخفائها</div>
 </aside>
 <script>
 (()=> {
@@ -199,4 +211,12 @@ body.reading-mode .project{scroll-margin-top:110px}
  reset.addEventListener('click',()=>{scale=1;line.value='1.8';render()});
 })();
 </script>
-</body></html>
+<script>
+(()=>{const panel=document.getElementById('autoScrollWidget');const tab=document.getElementById('asCompactTab');if(!panel||!tab)return;
+ const labelShow="إظهار الأدوات",labelHide="إخفاء الأدوات";
+ const setCollapsed=(v)=>{panel.classList.toggle('as-collapsed',v);tab.hidden=!v;tab.textContent=v?labelShow:labelHide;tab.setAttribute('aria-expanded',String(!v));};
+ tab.addEventListener('dblclick',e=>{e.preventDefault();setCollapsed(!panel.classList.contains('as-collapsed'));});
+ panel.addEventListener('dblclick',e=>{if(e.target.closest('button,input,label'))return;setCollapsed(true);});
+ tab.addEventListener('click',()=>{if(panel.classList.contains('as-collapsed'))setCollapsed(false);});
+ })();
+</script></body></html>
