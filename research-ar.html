@@ -157,4 +157,11 @@ body.reading-mode .project{scroll-margin-top:110px}
  panel.addEventListener('dblclick',e=>{if(e.target.closest('button,input,label'))return;setCollapsed(true);});
  tab.addEventListener('click',()=>{if(panel.classList.contains('as-collapsed'))setCollapsed(false);});
  })();
-</script></body></html>
+</script><style id="auto-scroll-position-fix">
+@media(min-width:601px){
+ #autoScrollWidget{top:auto!important;right:auto!important;left:18px!important;bottom:18px!important}
+ #autoScrollWidget.as-collapsed{transform:translateX(calc(-100% - 30px))!important}
+ #autoScrollWidget #asCompactTab{right:auto!important;left:0!important;transform:translateX(-100%)!important}
+}
+</style>
+</body></html>
