@@ -468,4 +468,29 @@ addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)&&![
  document.addEventListener("keydown",e=>{if(isSidebarToggle(e))e.stopImmediatePropagation()},true);
 })();
 </script>
+<style id="sidebar-autoscroll-compact-mode">
+/* Collapsing the chapter rail should widen the article, not remove Auto Scroll. */
+.layout.sidebar-collapsed .sidebar #autoScrollWidget{
+ display:block!important;position:fixed!important;left:auto!important;right:18px!important;
+ bottom:18px!important;top:auto!important;inset-inline-start:auto!important;
+ width:205px!important;max-width:calc(100vw - 36px)!important;margin:0!important;
+ z-index:120!important;padding:9px 11px!important;
+ box-shadow:3px 3px 0 var(--acid,#c6f36a)!important;
+}
+.layout.sidebar-collapsed #autoScrollWidget .as-speed,
+.layout.sidebar-collapsed #autoScrollWidget input#asSpeed,
+.layout.sidebar-collapsed #autoScrollWidget .reader-mode-toggle,
+.layout.sidebar-collapsed #autoScrollWidget .reader-controls,
+.layout.sidebar-collapsed #autoScrollWidget .as-hint{display:none!important}
+.layout.sidebar-collapsed #autoScrollWidget .as-head{margin-bottom:6px;font-size:10px}
+.layout.sidebar-collapsed #autoScrollWidget .as-actions button{padding:7px 8px}
+.layout.sidebar-collapsed #autoScrollWidget #asCompactTab{display:none!important}
+@media(max-width:700px){
+ .layout.sidebar-collapsed .sidebar #autoScrollWidget{right:10px!important;bottom:10px!important;width:180px!important}
+}
+/* Slightly larger reading text for easier viewing. */
+.article-copy{font-size:21px!important;line-height:1.9!important}
+.article-copy h4{font-size:15px!important}
+@media(max-width:620px){.article-copy{font-size:18.5px!important;line-height:1.85!important}}
+</style>
 </body></html>
