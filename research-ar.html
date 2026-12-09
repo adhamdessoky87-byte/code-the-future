@@ -33,4 +33,46 @@ body{direction:rtl;text-align:right}.topbar{direction:ltr}.nav{direction:rtl}.se
 <a class="source" href="https://developer.mozilla.org/en-US/docs/Web/HTTP" target="_blank" rel="noopener"><span class="num">03</span><span><strong>MDN — بروتوكول HTTP</strong><small>مفاهيم HTTP وطرق الطلب والرسائل وتطور البروتوكول.</small></span><span class="arrow">↗</span></a>
 <a class="source" href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener"><span class="num">04</span><span><strong>OWASP — منع حقن SQL</strong><small>الاستعلامات ذات المعاملات والتعامل الآمن مع مدخلات المستخدم.</small></span><span class="arrow">↗</span></a>
 <a class="source" href="https://devguide.owasp.org/en/04-design/02-web-app-checklist/03-secure-database-access/" target="_blank" rel="noopener"><span class="num">05</span><span><strong>OWASP — الوصول الآمن إلى قاعدة البيانات</strong><small>إرشادات عملية للاستعلامات الآمنة والتحقق وإدارة اتصال قاعدة البيانات.</small></span><span class="arrow">↗</span></a>
-<a class="source" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Website_security" target="_blank" rel="noopener"><span class="num">06</span><span><strong>MDN — أمان مواقع الويب</strong><small>ممارسات أساسية لحماية تطبيقات الويب والتعامل الآمن مع البيانات.</small></span><span class="arrow">↗</span></a></div><p class="note">تُقدم هذه الروابط كمراجع إضافية للمفاهيم التقنية التي يناقشها المشروع. أما الشروحات والأمثلة التفاعلية فهي ملخصات تعليمية أعدها الطلاب.</p><a class="back" href="index-ar.html#research">← العودة إلى فصول البحث</a></section></main><footer><span>CODE THE FUTURE / مشروع بحثي طلابي</span><span>مدرسة المقطم فيوتشرز للغات · 2026</span></footer></body></html>
+<a class="source" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Website_security" target="_blank" rel="noopener"><span class="num">06</span><span><strong>MDN — أمان مواقع الويب</strong><small>ممارسات أساسية لحماية تطبيقات الويب والتعامل الآمن مع البيانات.</small></span><span class="arrow">↗</span></a></div><p class="note">تُقدم هذه الروابط كمراجع إضافية للمفاهيم التقنية التي يناقشها المشروع. أما الشروحات والأمثلة التفاعلية فهي ملخصات تعليمية أعدها الطلاب.</p><a class="back" href="index-ar.html#research">← العودة إلى فصول البحث</a></section></main><footer><span>CODE THE FUTURE / مشروع بحثي طلابي</span><span>مدرسة المقطم فيوتشرز للغات · 2026</span></footer>
+<style>
+#autoScrollWidget{position:fixed;z-index:9999;right:18px;top:88px;width:min(245px,calc(100vw - 36px));padding:12px 13px;background:var(--navy,#19231f);color:var(--white,#fff);border:1px solid #ffffff44;box-shadow:5px 5px 0 var(--acid,#c6f36a);font:12px/1.45 Arial,sans-serif;direction:rtl}
+#autoScrollWidget .as-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-weight:900;letter-spacing:.08em}
+#autoScrollWidget .as-state{font-size:10px;color:var(--acid,#c6f36a);font-weight:700;letter-spacing:0}
+#autoScrollWidget .as-actions{display:flex;gap:7px}
+#autoScrollWidget button{border:1px solid var(--acid,#c6f36a);background:var(--acid,#c6f36a);color:#17211b;padding:8px 10px;font:700 11px Arial,sans-serif;cursor:pointer;flex:1}
+#autoScrollWidget button:focus-visible,#autoScrollWidget input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#autoScrollWidget .as-speed{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 4px;font-size:11px}
+#autoScrollWidget input{width:100%;accent-color:var(--acid,#c6f36a);cursor:pointer}
+#autoScrollWidget .as-hint{font-size:9px;color:#d4ddd3;margin-top:5px;opacity:.85}
+@media(max-width:600px){#autoScrollWidget{top:auto;bottom:14px;right:12px;width:210px;padding:10px 11px}body{scroll-padding-bottom:80px}}
+</style>
+<aside id="autoScrollWidget" aria-label="التمرير التلقائي">
+ <div class="as-head"><span>التمرير التلقائي</span><span class="as-state" id="asState" aria-live="polite">جاهز</span></div>
+ <div class="as-actions"><button type="button" id="asToggle" aria-pressed="false">▶ تشغيل</button></div>
+ <div class="as-speed"><label for="asSpeed">السرعة</label><strong><span id="asSpeedValue">45</span> بكسل/ث</strong></div>
+ <input id="asSpeed" type="range" min="15" max="180" step="5" value="45" aria-label="السرعة">
+ <div class="as-hint">يمكنك تغيير السرعة أو الإيقاف في أي وقت.</div>
+</aside>
+<script>
+(()=> {
+ const panel=document.getElementById('autoScrollWidget');
+ const toggle=document.getElementById('asToggle');
+ const slider=document.getElementById('asSpeed');
+ const speedValue=document.getElementById('asSpeedValue');
+ const state=document.getElementById('asState');
+ if(!panel||!toggle||!slider)return;
+ const words={start:"▶ تشغيل",pause:"Ⅱ إيقاف مؤقت",ready:"جاهز",running:"يعمل الآن",paused:"متوقف مؤقتًا",done:"وصلت إلى نهاية الصفحة"};
+ let running=false,lastTime=0,frame=0;
+ const stop=(message=words.paused)=>{running=false;if(frame)cancelAnimationFrame(frame);frame=0;toggle.textContent=words.start;toggle.setAttribute('aria-pressed','false');state.textContent=message};
+ const tick=(now)=>{if(!running)return;if(!lastTime)lastTime=now;const dt=Math.min(64,now-lastTime);lastTime=now;const max=document.documentElement.scrollHeight-innerHeight;if(scrollY>=max-1){stop(words.done);return}window.scrollBy(0,(Number(slider.value)*dt)/1000);frame=requestAnimationFrame(tick)};
+ const start=()=>{const max=document.documentElement.scrollHeight-innerHeight;if(max<=1){stop(words.done);return}running=true;lastTime=0;toggle.textContent=words.pause;toggle.setAttribute('aria-pressed','true');state.textContent=words.running;frame=requestAnimationFrame(tick)};
+ toggle.addEventListener('click',()=>running?stop():start());
+ slider.addEventListener('input',()=>{speedValue.textContent=slider.value});
+ document.addEventListener('wheel',()=>{if(running)stop()},{passive:true});
+ document.addEventListener('touchstart',e=>{if(running&&!panel.contains(e.target))stop()},{passive:true});
+ document.addEventListener('pointerdown',e=>{if(running&&!panel.contains(e.target))stop()});
+ document.addEventListener('keydown',e=>{if(running&&!panel.contains(e.target)&&!['Tab'].includes(e.key))stop()});
+ window.addEventListener('resize',()=>{if(running&&scrollY>=document.documentElement.scrollHeight-innerHeight-1)stop(words.done)});
+})();
+</script>
+</body></html>
