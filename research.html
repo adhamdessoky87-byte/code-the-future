@@ -196,4 +196,15 @@ body.reading-mode .project{scroll-margin-top:110px}
  #autoScrollWidget #asCompactTab{top:0!important;right:0!important;left:auto!important;bottom:auto!important;transform:translateX(100%)!important}
 }
 </style>
+<style id="sidebar-autoscroll-sync">
+#autoScrollWidget{transition:transform .28s ease,opacity .28s ease!important}
+#autoScrollWidget.sidebar-hidden{transform:translateX(calc(-100% - 40px))!important;opacity:0!important;pointer-events:none!important}
+@media(max-width:600px){#autoScrollWidget.sidebar-hidden{transform:translateY(calc(100% + 40px))!important}}
+</style>
+<script id="sidebar-autoscroll-sync">
+(()=>{const layout=document.querySelector('.layout');const panel=document.getElementById('autoScrollWidget');const sidebarToggle=document.getElementById('sidebarToggle');if(!layout||!panel||!sidebarToggle)return;
+ const sync=()=>panel.classList.toggle('sidebar-hidden',layout.classList.contains('sidebar-collapsed'));
+ sidebarToggle.addEventListener('click',()=>requestAnimationFrame(sync));sync();
+})();
+</script>
 </body></html>
