@@ -450,4 +450,22 @@ addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)&&![
  #autoScrollWidget{max-width:100%!important;margin-top:20px!important}
 }
 </style>
+<style id="auto-scroll-sidebar-anchor">
+/* Keep the Auto Scroll controls in the empty area below the chapter list. */
+#autoScrollWidget{
+ position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+ width:100%!important;max-width:100%!important;margin:22px 0 0!important;
+ z-index:5;transform:none;
+}
+@media(max-width:900px){
+ #autoScrollWidget{position:relative!important;width:100%!important;max-width:100%!important;margin:18px 0 0!important}
+}
+</style>
+<script id="autoscroll-sidebar-click-through-fix">
+(()=>{const panel=document.getElementById("autoScrollWidget");const sidebarToggle=document.getElementById("sidebarToggle");if(!panel||!sidebarToggle)return;
+ const isSidebarToggle=e=>e.target===sidebarToggle||sidebarToggle.contains(e.target);
+ document.addEventListener("pointerdown",e=>{if(isSidebarToggle(e))e.stopImmediatePropagation()},true);
+ document.addEventListener("keydown",e=>{if(isSidebarToggle(e))e.stopImmediatePropagation()},true);
+})();
+</script>
 </body></html>
