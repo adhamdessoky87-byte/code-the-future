@@ -78,6 +78,25 @@ body[data-theme="sunset"]{--paper:#f7eee8;--paper2:#eedfd5;--ink:#2d1d19;--muted
 .welcome-copy,.welcome-graphic{position:relative;z-index:1}.welcome-eyebrow{font-size:10px;letter-spacing:.22em;font-weight:900;color:var(--acid);text-transform:uppercase}.welcome-cover h1{font-size:clamp(52px,9vw,120px);line-height:.86;letter-spacing:-.085em;margin:22px 0}.welcome-cover h1 em{font-family:var(--serif);font-weight:400;color:var(--acid)}.welcome-description{font:clamp(16px,1.5vw,20px)/1.7 var(--serif);color:#e0e5d9;max-width:640px}.welcome-school{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#b6c2b2;margin:22px 0}.welcome-team{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 30px}.welcome-team span{border:1px solid #ffffff45;padding:8px 11px;font-size:10px;letter-spacing:.04em}.welcome-actions{display:flex;gap:12px;flex-wrap:wrap}.welcome-actions a{padding:14px 18px;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--acid);background:var(--acid);color:var(--ink);box-shadow:4px 4px 0 var(--orange)}.welcome-actions a.secondary{background:transparent;color:var(--white);border-color:#ffffff66;box-shadow:none}.welcome-graphic{min-height:360px;display:grid;place-items:center}.welcome-orbit{width:min(78%,370px);aspect-ratio:1;border:1px solid #c6f36a88;border-radius:50%;display:grid;place-items:center;position:relative;animation:orbitSpin 32s linear infinite}.welcome-orbit:before,.welcome-orbit:after{content:"";position:absolute;border:1px dashed #ffffff55;border-radius:50%;inset:12%}.welcome-orbit:after{inset:25%;border-style:solid;border-color:#f0784b99}.welcome-core{width:42%;aspect-ratio:1;background:var(--acid);color:var(--ink);display:grid;place-items:center;font-size:clamp(22px,4vw,40px);font-weight:1000;letter-spacing:-.08em;transform:rotate(-8deg);box-shadow:10px 10px 0 var(--orange);animation:iconBounce 4s ease-in-out infinite}.orbit-tag{position:absolute;background:var(--navy);border:1px solid #ffffff66;padding:9px 11px;font-size:9px;font-weight:900;letter-spacing:.12em;animation:floatBadge 5s ease-in-out infinite}.orbit-tag.t1{top:12%;left:-10%}.orbit-tag.t2{right:-15%;top:43%;animation-delay:1s}.orbit-tag.t3{bottom:8%;left:8%;animation-delay:2s}
 @media(max-width:800px){.welcome-cover{grid-template-columns:1fr;min-height:auto}.welcome-graphic{min-height:270px}.welcome-orbit{width:min(68%,300px)}.welcome-cover:after{width:90vw;height:90vw;right:-35%;top:32%}}
 
+
+<style>
+#autoScrollWidget .reader-mode-toggle{width:100%;margin-top:9px;background:transparent;color:var(--white,#fff);border:1px solid #ffffff66;padding:9px 10px;font-weight:800;font-size:11px;cursor:pointer}
+#autoScrollWidget .reader-controls{margin-top:9px;padding-top:9px;border-top:1px solid #ffffff44}
+#autoScrollWidget .reader-controls[hidden]{display:none}
+#autoScrollWidget .reader-control-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0;font-size:10px;color:var(--white,#fff)}
+#autoScrollWidget .reader-buttons{display:flex;align-items:center;gap:7px}
+#autoScrollWidget .reader-buttons button,#autoScrollWidget .reader-reset{flex:0 0 auto;padding:5px 8px;font-size:10px}
+#autoScrollWidget .reader-buttons strong{min-width:38px;text-align:center;color:var(--acid,#c6f36a)}
+#autoScrollWidget .reader-reset{width:100%;margin-top:6px;background:transparent;color:var(--white,#fff);border-color:#ffffff66}
+#autoScrollWidget .reader-controls input{margin:3px 0 5px}
+body.reading-mode{--reader-font-scale:1;--reader-line-height:1.8}
+body.reading-mode .article-copy p,body.reading-mode .article-copy li,body.reading-mode .article-copy h4{font-size:calc(1em * var(--reader-font-scale,1));line-height:var(--reader-line-height,1.8)}
+body.reading-mode .article-copy{max-width:900px;margin-inline:auto}
+body.reading-mode .lead,body.reading-mode .hero-band p,body.reading-mode .welcome-description,body.reading-mode .person p,body.reading-mode .topic p,body.reading-mode .conclusion p,body.reading-mode .source small,body.reading-mode .note{font-size:calc(1em * var(--reader-font-scale,1));line-height:var(--reader-line-height,1.8)}
+body.reading-mode .article-copy{padding:clamp(16px,3vw,30px);background:var(--white,#fffdf7);border:1px solid var(--line,#c9c8bc)}
+body.reading-mode .project{scroll-margin-top:110px}
+@media(prefers-reduced-motion:reduce){#autoScrollWidget *{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </style>
 </head>
 <body>
@@ -323,7 +342,15 @@ addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)&&![
  <div class="as-actions"><button type="button" id="asToggle" aria-pressed="false">▶ Start</button></div>
  <div class="as-speed"><label for="asSpeed">Speed</label><strong><span id="asSpeedValue">45</span> px/sec</strong></div>
  <input id="asSpeed" type="range" min="15" max="180" step="5" value="45" aria-label="Speed">
- <div class="as-hint">Adjust the reading pace or pause whenever you like.</div>
+ 
+ <button type="button" class="reader-mode-toggle" id="readerToggle" aria-expanded="false">Aa  Reading mode</button>
+ <div class="reader-controls" id="readerControls" hidden>
+  <div class="reader-control-row"><span>Text size</span><div class="reader-buttons"><button type="button" id="readerSmaller" aria-label="A−">A−</button><strong id="readerFontValue">100%</strong><button type="button" id="readerLarger" aria-label="A+">A+</button></div></div>
+  <div class="reader-control-row"><label for="readerLineHeight">Line spacing</label><strong id="readerLineValue">1.8×</strong></div>
+  <input id="readerLineHeight" type="range" min="1.4" max="2.4" step="0.1" value="1.8" aria-label="Line spacing">
+  <button type="button" id="readerReset" class="reader-reset">Reset</button>
+ </div>
+<div class="as-hint">Adjust the reading pace or pause whenever you like.</div>
 </aside>
 <script>
 (()=> {
@@ -345,6 +372,41 @@ addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)&&![
  document.addEventListener('pointerdown',e=>{if(running&&!panel.contains(e.target))stop()});
  document.addEventListener('keydown',e=>{if(running&&!panel.contains(e.target)&&!['Tab'].includes(e.key))stop()});
  window.addEventListener('resize',()=>{if(running&&scrollY>=document.documentElement.scrollHeight-innerHeight-1)stop(words.done)});
+})();
+</script>
+
+<script>
+(()=> {
+ const panel=document.getElementById('autoScrollWidget');
+ const toggle=document.getElementById('readerToggle');
+ const controls=document.getElementById('readerControls');
+ const smaller=document.getElementById('readerSmaller');
+ const larger=document.getElementById('readerLarger');
+ const reset=document.getElementById('readerReset');
+ const line=document.getElementById('readerLineHeight');
+ const fontValue=document.getElementById('readerFontValue');
+ const lineValue=document.getElementById('readerLineValue');
+ if(!panel||!toggle||!controls||!smaller||!larger||!reset||!line)return;
+ const labels={on:"Exit reading mode",off:"Aa  Reading mode"};
+ let scale=1;
+ const render=()=>{
+  document.body.style.setProperty('--reader-font-scale',String(scale));
+  document.body.style.setProperty('--reader-line-height',line.value);
+  fontValue.textContent=Math.round(scale*100)+'%';
+  lineValue.textContent=Number(line.value).toFixed(1)+'×';
+ };
+ const setMode=(active)=>{
+  document.body.classList.toggle('reading-mode',active);
+  controls.hidden=!active;
+  toggle.textContent=active?labels.on:labels.off;
+  toggle.setAttribute('aria-expanded',String(active));
+  if(active)render();
+ };
+ toggle.addEventListener('click',()=>setMode(!document.body.classList.contains('reading-mode')));
+ smaller.addEventListener('click',()=>{scale=Math.max(.85,Math.round((scale-.05)*100)/100);render()});
+ larger.addEventListener('click',()=>{scale=Math.min(1.4,Math.round((scale+.05)*100)/100);render()});
+ line.addEventListener('input',render);
+ reset.addEventListener('click',()=>{scale=1;line.value='1.8';render()});
 })();
 </script>
 </body></html>
